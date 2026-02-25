@@ -719,13 +719,17 @@ def setup_dirs():
         f.write(BASE_HTML)
 
 
-if __name__ == '__main__':
-    with app.app_context():
-        db.create_all()
-        if not User.query.filter_by(email="admin@company.com").first():
-            admin = User(name="System Administrator", email="admin@company.com",
-                         password=generate_password_hash("admin123"),
-                         role="super_admin")
-            db.session.add(admin)
-            db.session.commit()
+with app.app_context():
+    db.create_all()
+    if not User.query.filter_by(email="admin@company.com").first():
+        admin = User(
+            name="System Administrator",
+            email="admin@company.com",
+            password=generate_password_hash("admin123"),
+            role="super_admin"
+        )
+        db.session.add(admin)
+        db.session.commit()
+
+if __name__ == "__main__":
     app.run(debug=True)
